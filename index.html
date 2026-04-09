@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoFlash 🎀 Hello Kitty Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-layout">
+        
+        <aside class="sidebar">
+            <h3>Le Mie Cartelle 📂</h3>
+            <div id="folder-list">
+                </div>
+            
+            <div class="new-folder-area">
+                <input type="text" id="new-folder-name" placeholder="Nome cartella...">
+                <button id="btn-add-folder" class="btn-small">+ Crea</button>
+            </div>
+        </aside>
+
+        <main class="container">
+            <header>
+                <h1>LingoFlash <span class="title-icon">🎀</span></h1>
+                <p id="current-folder-display">Stai studiando: <span class="folder-badge">Seleziona una cartella</span></p>
+            </header>
+
+            <section id="input-section" class="card">
+                <h2>Aggiungi Parola</h2>
+                
+                <div class="input-group">
+                    <input type="text" id="eng-word" placeholder="Inglese (es. Apple)" list="suggestions" autocomplete="off">
+                    <datalist id="suggestions"></datalist>
+
+                    <input type="text" id="target-word" placeholder="Cinese (es. 蘋果)">
+                    <input type="text" id="pronunciation" placeholder="Pinyin (es. Píngguǒ)">
+                </div>
+                <button id="btn-save">Salva nella cartella</button>
+            </section>
+
+            <section id="quiz-section" class="card quiz-card">
+                <h2>Esercitati</h2>
+                
+                <div id="quiz-display" class="quiz-container">
+                    <span class="label">TRADUCI IN CINESE:</span>
+                    <div id="word-to-translate" class="question-text">Premi "Genera"</div>
+                </div>
+
+                <button id="btn-generate" class="btn-primary">GENERA NUOVA PAROLA</button>
+                
+                <div id="answer-area" class="answer-wrapper hidden">
+                    <div class="spoiler-control">
+                        <button id="btn-show-answer" class="btn-reveal">👁️ Mostra Soluzione</button>
+                    </div>
+                    
+                    <div id="solution-content" class="solution-box hidden">
+    <div class="sol-item">
+        <small>Carattere</small>
+        <div id="result-target" class="main-word"></div>
+    </div>
+    
+    <div class="sol-item">
+        <small>Pronuncia</small>
+        <div id="result-pronunciation" class="sub-word"></div>
+    </div>
+    </div>
+                </div>
+            </section>
+
+            <div class="footer-links">
+                <small><a href="#" id="link-import-test">Carica parole di prova (Test Mode) 🎀</a></small>
+            </div>
+        </main>
+    </div>
+
+   <script src="dictionary.js"></script>
+    <script src="storage.js"></script>
+    <script src="test-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
